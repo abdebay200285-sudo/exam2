@@ -1,0 +1,648 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>ملخص الوحدة الأولى: محبة الله تعالى</title>
+    <style>
+        :root {
+            --bg-color: #f4f7f6;
+            --container-bg: #ffffff;
+            --text-main: #1a202c;
+            --question-color: #0056b3; /* Color A: Questions */
+            --answer-color: #2d3748;   /* Color B: Answers */
+            --highlight-bg: #fff9c4;   /* Highlight: Important Info */
+            --accent-green: #2d6a4f;
+            --border-light: #e2e8f0;
+            --shadow: 0 10px 25px rgba(0,0,0,0.05);
+            --insta-color: #E1306C;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.8;
+            margin: 0;
+            padding: 40px 20px;
+        }
+
+        /* Lock Screen Styles */
+        body.locked {
+            overflow: hidden; /* Prevent scrolling when locked */
+            padding: 0;
+        }
+
+        #lock-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(26, 32, 44, 0.95);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            backdrop-filter: blur(10px);
+        }
+
+        .lock-box {
+            background: var(--container-bg);
+            padding: 40px 30px;
+            border-radius: 16px;
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            border: 2px solid var(--accent-green);
+        }
+
+        .lock-box h3 {
+            color: var(--accent-green);
+            font-size: 1.8em;
+            margin-top: 0;
+        }
+
+        .lock-box p {
+            font-size: 1.1em;
+            margin-bottom: 25px;
+            color: var(--answer-color);
+        }
+
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1em;
+            border: none;
+            transition: all 0.3s ease;
+            box-sizing: border-box;
+        }
+
+        .btn-insta {
+            background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+            color: white;
+        }
+
+        .btn-insta:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+
+        .btn-unlock {
+            background: var(--accent-green);
+            color: white;
+            display: none; /* Hidden until insta button is clicked */
+        }
+
+        .btn-unlock:hover {
+            background: #1b4332;
+        }
+
+        #main-content {
+            display: none; /* Hidden initially */
+        }
+
+        /* Original Content Styles */
+        article {
+            max-width: 850px;
+            margin: 0 auto;
+            background: var(--container-bg);
+            padding: 50px;
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-light);
+        }
+
+        header {
+            text-align: center;
+            border-bottom: 3px solid var(--accent-green);
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+        }
+
+        h1 {
+            color: var(--accent-green);
+            font-size: 2.4em;
+            margin: 0;
+        }
+
+        h2 {
+            color: #ffffff;
+            background-color: var(--accent-green);
+            padding: 12px 25px;
+            border-radius: 8px;
+            display: inline-block;
+            font-size: 1.5em;
+            margin-top: 40px;
+            margin-bottom: 25px;
+        }
+
+        .qa-pair {
+            margin-bottom: 25px;
+            padding: 15px;
+            border-bottom: 1px dashed var(--border-light);
+        }
+
+        .question {
+            color: var(--question-color);
+            font-weight: 700;
+            font-size: 1.15em;
+            display: block;
+            margin-bottom: 8px;
+            position: relative;
+        }
+
+        .question::before {
+            content: "؟";
+            margin-left: 8px;
+            color: var(--accent-green);
+        }
+
+        .answer {
+            color: var(--answer-color);
+            display: block;
+            padding-right: 20px;
+            text-align: justify;
+        }
+
+        .important {
+            background-color: var(--highlight-bg);
+            font-weight: bold;
+            padding: 2px 6px;
+            border-radius: 4px;
+            border-bottom: 2px solid #ffd600;
+        }
+
+        ul, ol {
+            margin-top: 10px;
+            padding-right: 40px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        /* Quiz Styles */
+        .quiz-section {
+            background-color: #f8fafc;
+            padding: 30px;
+            border-radius: 12px;
+            border: 2px solid var(--border-light);
+            margin-top: 50px;
+        }
+
+        .quiz-section h2 {
+            background-color: var(--question-color);
+            margin-top: 0;
+        }
+
+        .quiz-item {
+            margin-bottom: 25px;
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+        }
+
+        .quiz-item p {
+            font-weight: bold;
+            color: var(--text-main);
+            margin-top: 0;
+        }
+
+        .quiz-options label {
+            display: block;
+            padding: 10px;
+            margin: 5px 0;
+            background: var(--bg-color);
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.2s;
+            border: 1px solid transparent;
+        }
+
+        .quiz-options label:hover {
+            background: #e2e8f0;
+        }
+
+        .quiz-options input[type="radio"] {
+            margin-left: 10px;
+        }
+
+        .correct-answer {
+            background-color: #d4edda !important;
+            border-color: #c3e6cb !important;
+            color: #155724;
+        }
+
+        .wrong-answer {
+            background-color: #f8d7da !important;
+            border-color: #f5c6cb !important;
+            color: #721c24;
+        }
+
+        #quiz-result-message {
+            text-align: center;
+            font-size: 1.5em;
+            font-weight: bold;
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 8px;
+            display: none;
+        }
+
+        .btn-submit-quiz {
+            background-color: var(--question-color);
+            color: white;
+            width: auto;
+            min-width: 200px;
+            margin: 20px auto 0;
+        }
+
+        .btn-submit-quiz:hover {
+            background-color: #004494;
+        }
+
+        footer {
+            margin-top: 50px;
+            text-align: center;
+            font-size: 0.9em;
+            color: #718096;
+            border-top: 1px solid var(--border-light);
+            padding-top: 20px;
+        }
+
+        @media (max-width: 768px) {
+            article { padding: 25px; }
+            h1 { font-size: 1.8em; }
+            h2 { font-size: 1.2em; display: block; text-align: center; }
+        }
+
+        @media print {
+            body { background: white; padding: 0; overflow: auto; }
+            #lock-screen { display: none !important; }
+            #main-content { display: block !important; }
+            article { box-shadow: none; border: none; width: 100%; }
+            .important { background-color: #eee !important; border: 1px solid #ccc; }
+        }
+    </style>
+</head>
+<body class="locked">
+
+<!-- Lock Screen Overlay -->
+<div id="lock-screen">
+    <div class="lock-box">
+        <h3>مرحباً بك! 🔒</h3>
+        <p>لفتح الملخص والامتحانات، يرجى متابعة حسابنا على إنستغرام أولاً.</p>
+        <a href="https://www.instagram.com/nasrallah_2002/" target="_blank" class="btn btn-insta" onclick="enableUnlock()">متابعة الحساب الآن</a>
+        <button id="unlock-btn" class="btn btn-unlock" onclick="unlockContent()">✅ تمت المتابعة، افتح الملف</button>
+    </div>
+</div>
+
+<!-- Main Content -->
+<article id="main-content">
+    <header>
+        <h1>الوحدة الأولى: محبة الله تعالى</h1>
+        <p style="font-weight: bold; color: var(--accent-green);">الهدف العام: تنمية محبة الله تعالى في قلب الطالب من خلال فهم القرآن والسنة والأخلاق.</p>
+    </header>
+
+    <!-- Lesson 1 -->
+    <section>
+        <h2>الدرس الأول: سورة نوح - الآيات الكريمة (1-4)</h2>
+        
+        <div class="qa-pair">
+            <span class="question">ما هي الفكرة الرئيسة للآيات الكريمة (1-4) من سورة نوح؟</span>
+            <span class="answer">تبين الآيات أن الله تعالى أرسل سيدنا نوحاً عليه السلام ليدعو قومه إلى <span class="important">عبادة الله وحده لا شريك له</span>، وترك عبادة الأصنام، ولينذرهم من عذاب الله قبل وقوعه.</span>
+        </div>
+
+        <div class="qa-pair">
+            <span class="question">هل سورة نوح مكية أم مدنية، وما عدد آياتها؟</span>
+            <span class="answer">هي سورة <span class="important">مكية</span>، وعدد آياتها <span class="important">(28) آية</span>.</span>
+        </div>
+
+        <div class="qa-pair">
+            <span class="question">ما معاني المفردات والتراكيب الآتية: (أَنذِرْ، مُّبِينٌ، أَجَلٍ مُّسَمًّى، أَجَلَ اللَّهِ)؟</span>
+            <span class="answer">
+                <ul>
+                    <li><span class="important">أَنذِرْ:</span> حَذِّر.</li>
+                    <li><span class="important">مُّبِينٌ:</span> واضِح.</li>
+                    <li><span class="important">أَجَلٍ مُّسَمًّى:</span> وَقْت مَعروف في عِلْم الله تعالى.</li>
+                    <li><span class="important">أَجَلَ اللَّهِ:</span> وَقْت مَجيء عَذاب الله تعالى.</li>
+                </ul>
+            </span>
+        </div>
+
+        <div class="qa-pair">
+            <span class="question">ما هي رسالة سيدنا نوح عليه السلام لقومه؟</span>
+            <span class="answer">دعاهم إلى <span class="important">الإيمان بالله تعالى</span>، وحذرهم من عذابه إن استمروا على الكفر وعبادة الأصنام، وأمرهم بطاعته واجتناب ما نهاهم عنه.</span>
+        </div>
+
+        <div class="qa-pair">
+            <span class="question">ما هو جزاء الاستجابة لأمر الله تعالى كما بين سيدنا نوح لقومه؟</span>
+            <span class="answer">
+                <ul>
+                    <li><span class="important">يغفر الله تعالى لهم ذنوبهم</span>.</li>
+                    <li>يمد الله تعالى في أعمارهم ويمتعهم في حياتهم إلى وقت معلوم في علمه سبحانه.</li>
+                </ul>
+            </span>
+        </div>
+
+        <div class="qa-pair">
+            <span class="question">ماذا يحدث إذا جاء وقت عذاب الله تعالى؟</span>
+            <span class="answer"><span class="important">لا يستطيع أحد تأخيره</span> عن موعده أو رده، فالله سبحانه هو القادر على كل شيء.</span>
+        </div>
+
+        <div class="qa-pair">
+            <span class="question">هل اشترك جميع الأنبياء والرسل في نفس الدعوة؟</span>
+            <span class="answer">نعم، دعا <span class="important">جميع الأنبياء والرسل</span> أقوامهم إلى عبادة الله وحده لا شريك له.</span>
+        </div>
+    </section>
+
+    <!-- Lesson 2 -->
+    <section>
+        <h2>الدرس الثاني: محبة المسلم لله تعالى</h2>
+
+        <div class="qa-pair">
+            <span class="question">ما هو مفهوم "محبة المسلم لله تعالى"؟</span>
+            <span class="answer">يُقصد بها: <span class="important">تعلُّق قلب المسلم بالله تعالى</span> بحيث يُقبل على الطاعات، ويبتعد عن المعاصي.</span>
+        </div>
+
+        <div class="qa-pair">
+            <span class="question">ما معنى اسم الله تعالى "الودود"؟</span>
+            <span class="answer">معناه: <span class="important">المُحِب لعباده المؤمنين</span>.</span>
+        </div>
+
+        <div class="qa-pair">
+            <span class="question">ما هي علامات محبة المسلم لله تعالى؟</span>
+            <span class="answer">
+                <ul>
+                    <li>التزام كل ما أمر به الله تعالى، وتجنب كل ما نهى عنه.</li>
+                    <li>القيام بالعبادات على <span class="important">أكمل وجه</span> (مثل: الصلاة والصيام).</li>
+                    <li>قراءة القرآن الكريم والعمل بما جاء فيه.</li>
+                    <li>الإكثار من ذكر الله تعالى وشكره.</li>
+                    <li><span class="important">الاقتداء بسيدنا رسول الله ﷺ</span> في سلوكه وأخلاقه.</li>
+                    <li>القيام بالأعمال التي تنفع الإنسان والمجتمع.</li>
+                </ul>
+            </span>
+        </div>
+
+        <div class="qa-pair">
+            <span class="question">ما هي الأمور التي تُسهم في زيادة محبة الله تعالى في قلب المسلم؟</span>
+            <span class="answer">
+                <ul>
+                    <li>التأمل في عظمة الله تعالى في <span class="important">خلق الإنسان في أحسن تقويم</span>.</li>
+                    <li>التفكر في خلق الكون ونعمه العظيمة.</li>
+                    <li>معرفة أن محبة الله تعالى هي <span class="important">طريق للفوز بالجنة</span>.</li>
+                    <li>اختيار <span class="important">الصحبة الصالحة</span> التي تُذكّر بالله.</li>
+                </ul>
+            </span>
+        </div>
+    </section>
+
+    <!-- Lesson 3 -->
+    <section>
+        <h2>الدرس الثالث: التلاوة والتجويد (الإظهار الشفوي)</h2>
+
+        <div class="qa-pair">
+            <span class="question">ما هو مفهوم "الإظهار الشفوي"؟</span>
+            <span class="answer">هو أحد أحكام <span class="important">الميم الساكنة</span>، ويُقصد به نطق الميم الساكنة نطقاً ظاهراً من غير إدغام ولا إخفاء.</span>
+        </div>
+
+        <div class="qa-pair">
+            <span class="question">متى يُطبق حكم الإظهار الشفوي؟</span>
+            <span class="answer">إذا جاء بعد الميم الساكنة أحد حروف الهجاء باستثناء حرفي <span class="important">(الباء) و(الميم)</span>.</span>
+        </div>
+
+        <div class="qa-pair">
+            <span class="question">ما هي حروف الإظهار الشفوي؟</span>
+            <span class="answer">هي <span class="important">جميع الحروف الهجائية</span> ما عدا حرفي: الميم، والباء.</span>
+        </div>
+
+        <div class="qa-pair">
+            <span class="question">هل يأتي الإظهار الشفوي في كلمة واحدة أم في كلمتين؟</span>
+            <span class="answer">قد يأتي في <span class="important">كلمة واحدة</span> (مثل: أَمْراً)، وقد يأتي في <span class="important">كلمتين منفصلتين</span> (مثل: أَمْ حَسِبْتُمْ).</span>
+        </div>
+    </section>
+
+    <!-- Lesson 4 -->
+    <section>
+        <h2>الدرس الرابع: حديث شريف (من ثمرات الإيمان)</h2>
+
+        <div class="qa-pair">
+            <span class="question">من هو الصحابي الجليل راوي الحديث الشريف؟</span>
+            <span class="answer">هو <span class="important">أبو هريرة</span>، واسمه: عبد الرحمن بن صخر الدَّوْسي رضي الله عنه.</span>
+        </div>
+
+        <div class="qa-pair">
+            <span class="question">ما هي أبرز المعلومات عن الصحابي الجليل أبي هريرة رضي الله عنه؟</span>
+            <span class="answer">
+                <ul>
+                    <li>هاجر من اليمن إلى المدينة المنورة في السنة السابعة للهجرة.</li>
+                    <li>من <span class="important">أكثر الصحابة الكرام رواية للحديث الشريف</span>.</li>
+                    <li>كان ملازماً لسيدنا رسول الله ﷺ ودعا له النبي ﷺ <span class="important">بكثرة الحفظ</span>.</li>
+                </ul>
+            </span>
+        </div>
+
+        <div class="qa-pair">
+            <span class="question">إلى ماذا يُرشدنا الحديث الشريف: "مَن كانَ يُؤمِنُ باللهِ واليومِ الآخِرِ فلْيُكْرِمْ ضَيفَهُ..."؟</span>
+            <span class="answer">يحثنا على التحلي بالأخلاق الحسنة لأن ذلك من <span class="important">علامات الإيمان</span>. ومن هذه الأخلاق: إكرام الضيف، وصلة الرحم، وقول الكلمة الطيبة.</span>
+        </div>
+
+        <div class="qa-pair">
+            <span class="question">كيف يكون إكرام الضيف؟</span>
+            <span class="answer">بـ <span class="important">حسن الاستقبال</span>، التبسم في وجهه، تهيئة المكان المناسب، وتقديم الضيافة المناسبة.</span>
+        </div>
+
+        <div class="qa-pair">
+            <span class="question">ما هو مفهوم "صلة الرحم"؟</span>
+            <span class="answer">هم جميع الأشخاص الذين يربطهم بالمسلم <span class="important">صلة قرابة</span>، سواء كانوا رجالاً أم نساءً.</span>
+        </div>
+
+        <div class="qa-pair">
+            <span class="question">كيف تتحقق صلة الأرحام؟</span>
+            <span class="answer">عن طريق <span class="important">زيارتهم والاطمئنان عليهم</span>، ومساعدتهم، والتأدب معهم بآداب الإسلام، والنصح لهم.</span>
+        </div>
+
+        <div class="qa-pair">
+            <span class="question">ما هو التوجيه النبوي بخصوص "الكلمة الطيبة"؟</span>
+            <span class="answer">يُوجّهنا النبي ﷺ إلى قول الخير أو <span class="important">التزام الصمت</span> إذا لم يكن الكلام حسناً، والابتعاد عن الغيبة والنميمة والسب لأن الإنسان <span class="important">مُحاسب على كل ما يقوله</span>.</span>
+        </div>
+    </section>
+
+    <!-- Lesson 5 -->
+    <section>
+        <h2>الدرس الخامس: صلاة الوتر</h2>
+
+        <div class="qa-pair">
+            <span class="question">ما هو مفهوم "صلاة الوتر"؟</span>
+            <span class="answer">هي الصلاة التي تُؤدى <span class="important">بعد صلاة العشاء</span> إلى طلوع الفجر، وأقلها ركعة واحدة، والمستحب ألا تقل عن ثلاث ركعات.</span>
+        </div>
+
+        <div class="qa-pair">
+            <span class="question">لماذا سُميت صلاة الوتر بهذا الاسم؟</span>
+            <span class="answer">لأن عدد ركعاتها <span class="important">فردي</span>.</span>
+        </div>
+
+        <div class="qa-pair">
+            <span class="question">ما هو حكم صلاة الوتر؟</span>
+            <span class="answer">هي <span class="important">(سُنّة مُؤكَّدة)</span>، داوم عليها سيدنا رسول الله ﷺ.</span>
+        </div>
+
+        <div class="qa-pair">
+            <span class="question">كيف تُؤدى صلاة الوتر إذا كانت ثلاث ركعات؟</span>
+            <span class="answer">يُصلي المسلم <span class="important">ركعتين ثم يُسلّم</span>، ثم يُصلي <span class="important">ركعة واحدة مُنفردة</span> ويُسلم.</span>
+        </div>
+
+        <div class="qa-pair">
+            <span class="question">ما هي السور التي يُستحب قراءتها في صلاة الوتر (ثلاث ركعات)؟</span>
+            <span class="answer">
+                <ul>
+                    <li>الركعة الأولى: سورة <span class="important">(الأعلى)</span>.</li>
+                    <li>الركعة الثانية: سورة <span class="important">(الكافرون)</span>.</li>
+                    <li>الركعة الثالثة: سورة <span class="important">(الإخلاص)</span>.</li>
+                </ul>
+            </span>
+        </div>
+    </section>
+
+    <!-- QUIZ SECTION (NEW) -->
+    <section class="quiz-section">
+        <h2>📝 اختبر معلوماتك (امتحان الوحدة)</h2>
+        <form id="quizForm">
+            <!-- Question 1 -->
+            <div class="quiz-item" id="q1-box">
+                <p>1. سورة نوح هي سورة:</p>
+                <div class="quiz-options">
+                    <label><input type="radio" name="q1" value="wrong"> مدنية</label>
+                    <label><input type="radio" name="q1" value="correct"> مكية</label>
+                </div>
+            </div>
+
+            <!-- Question 2 -->
+            <div class="quiz-item" id="q2-box">
+                <p>2. معنى اسم الله تعالى "الودود":</p>
+                <div class="quiz-options">
+                    <label><input type="radio" name="q2" value="wrong"> القادر على كل شيء</label>
+                    <label><input type="radio" name="q2" value="correct"> المُحِب لعباده المؤمنين</label>
+                    <label><input type="radio" name="q2" value="wrong"> الخالق للكون</label>
+                </div>
+            </div>
+
+            <!-- Question 3 -->
+            <div class="quiz-item" id="q3-box">
+                <p>3. حروف الإظهار الشفوي هي جميع الحروف الهجائية ما عدا:</p>
+                <div class="quiz-options">
+                    <label><input type="radio" name="q3" value="wrong"> النون والميم</label>
+                    <label><input type="radio" name="q3" value="wrong"> التاء والثاء</label>
+                    <label><input type="radio" name="q3" value="correct"> الميم والباء</label>
+                </div>
+            </div>
+
+            <!-- Question 4 -->
+            <div class="quiz-item" id="q4-box">
+                <p>4. الصحابي الجليل راوي حديث (من ثمرات الإيمان) هو:</p>
+                <div class="quiz-options">
+                    <label><input type="radio" name="q4" value="correct"> أبو هريرة رضي الله عنه</label>
+                    <label><input type="radio" name="q4" value="wrong"> أبو بكر الصديق رضي الله عنه</label>
+                    <label><input type="radio" name="q4" value="wrong"> علي بن أبي طالب رضي الله عنه</label>
+                </div>
+            </div>
+
+            <!-- Question 5 -->
+            <div class="quiz-item" id="q5-box">
+                <p>5. تُصلى صلاة الوتر بعد صلاة:</p>
+                <div class="quiz-options">
+                    <label><input type="radio" name="q5" value="wrong"> الفجر</label>
+                    <label><input type="radio" name="q5" value="wrong"> المغرب</label>
+                    <label><input type="radio" name="q5" value="correct"> العشاء</label>
+                </div>
+            </div>
+
+            <button type="button" class="btn btn-submit-quiz" onclick="submitQuiz()">عرض النتيجة</button>
+        </form>
+        <div id="quiz-result-message"></div>
+    </section>
+
+    <footer>
+        <p>تاريخ الإصدار: 2026-02-28 | مادة التربية الإسلامية | تم إعداد الامتحانات بواسطة <a href="https://www.instagram.com/nasrallah_2002/" target="_blank" style="color: var(--accent-green); text-decoration: none; font-weight: bold;">@nasrallah_2002</a></p>
+    </footer>
+</article>
+
+<script>
+    // Logic for the Lock Screen
+    function enableUnlock() {
+        // Show the unlock button once the user clicks the Instagram link
+        document.getElementById('unlock-btn').style.display = 'block';
+    }
+
+    function unlockContent() {
+        // Hide lock screen
+        document.getElementById('lock-screen').style.display = 'none';
+        // Show main content
+        document.getElementById('main-content').style.display = 'block';
+        // Restore scrolling
+        document.body.classList.remove('locked');
+        window.scrollTo(0, 0);
+    }
+
+    // Logic for the Quiz
+    function submitQuiz() {
+        let score = 0;
+        const totalQuestions = 5;
+        const form = document.getElementById('quizForm');
+        
+        // Reset previous colors
+        const allLabels = form.querySelectorAll('label');
+        allLabels.forEach(label => {
+            label.classList.remove('correct-answer', 'wrong-answer');
+        });
+
+        // Loop through questions
+        for (let i = 1; i <= totalQuestions; i++) {
+            const selectedOption = form.querySelector(`input[name="q${i}"]:checked`);
+            
+            if (selectedOption) {
+                const parentLabel = selectedOption.parentElement;
+                if (selectedOption.value === 'correct') {
+                    score++;
+                    parentLabel.classList.add('correct-answer');
+                } else {
+                    parentLabel.classList.add('wrong-answer');
+                    // Highlight the correct one as well
+                    const correctOption = form.querySelector(`input[name="q${i}"][value="correct"]`);
+                    correctOption.parentElement.classList.add('correct-answer');
+                }
+            } else {
+                // If not answered, highlight the correct one
+                const correctOption = form.querySelector(`input[name="q${i}"][value="correct"]`);
+                correctOption.parentElement.classList.add('correct-answer');
+            }
+        }
+
+        // Show result message
+        const resultDiv = document.getElementById('quiz-result-message');
+        resultDiv.style.display = 'block';
+        
+        if (score === totalQuestions) {
+            resultDiv.style.backgroundColor = '#d4edda';
+            resultDiv.style.color = '#155724';
+            resultDiv.innerHTML = `🎉 ممتاز! علامتك: ${score} من ${totalQuestions}`;
+        } else if (score >= totalQuestions / 2) {
+            resultDiv.style.backgroundColor = '#fff3cd';
+            resultDiv.style.color = '#856404';
+            resultDiv.innerHTML = `👍 جيد، علامتك: ${score} من ${totalQuestions}. راجع الأخطاء.`;
+        } else {
+            resultDiv.style.backgroundColor = '#f8d7da';
+            resultDiv.style.color = '#721c24';
+            resultDiv.innerHTML = `📚 تحتاج إلى مراجعة الملخص، علامتك: ${score} من ${totalQuestions}`;
+        }
+    }
+</script>
+
+</body></html>
